@@ -241,6 +241,24 @@ nav{position:sticky;top:0;z-index:100;background:rgba(252,251,250,0.78);backdrop
 .testi-card figcaption{margin-top:auto;padding-top:6px;display:grid;gap:3px}
 .testi-name{font-family:var(--font-sans);font-size:15px;font-weight:500;color:var(--ink-body)}
 .testi-role{font-family:var(--font-sans);font-size:var(--fs-caption);line-height:1.45;color:var(--ink-body)}
+/* client panel — one sand panel, two voices side by side; sits between the title and the LinkedIn cards */
+.client-panel{margin-bottom:clamp(16px,2vw,24px);background:var(--sand-fill);border:1px solid var(--sand-rule);border-radius:var(--radius-lg);padding:clamp(26px,3vw,40px) clamp(26px,3.4vw,48px) clamp(30px,3.4vw,48px);display:flex;flex-direction:column;gap:clamp(26px,3vw,36px)}
+.client-head{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-bottom:clamp(20px,2.4vw,28px);border-bottom:1px solid var(--sand-rule)}
+.client-logo{display:block;width:176px;height:auto;flex:none;mix-blend-mode:multiply}
+.client-tag{font-family:var(--font-sans);font-size:var(--fs-eyebrow);font-weight:500;letter-spacing:var(--tracking-eyebrow);text-transform:uppercase;color:var(--ink-body)}
+.client-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.client-voice{margin:0;display:flex;flex-direction:column;gap:20px}
+.client-voice:first-child{padding-right:clamp(28px,4vw,48px)}
+.client-voice+.client-voice{padding-left:clamp(28px,4vw,48px);border-left:1px solid var(--sand-rule)}
+.client-quote{width:28px;height:28px;color:var(--sand-ink)}
+.client-voice blockquote{margin:0;display:grid;gap:18px}
+.client-voice blockquote p{font-size:15px;line-height:1.7;color:var(--ink-body)}
+.client-voice .client-pull{font-family:var(--font-serif);font-size:clamp(20px,2vw,24px);line-height:1.34;color:var(--ink-body)}
+.client-voice figcaption{margin-top:auto;padding-top:12px;display:grid;gap:4px}
+.client-voice figcaption a{font-family:var(--font-sans);font-size:16px;font-weight:500;color:var(--forest);text-underline-offset:3px;transition:color var(--dur-fast) var(--ease-out)}
+.client-voice figcaption a:hover{color:var(--deep-rose)}
+.client-voice figcaption a:focus-visible{outline:2px solid var(--forest);outline-offset:2px}
+.client-voice figcaption span{font-family:var(--font-sans);font-size:13px;line-height:1.5;color:var(--ink-body)}
 
 /* ═══ Ch.05 FAQ ═══ */
 .faq-head{max-width:760px;margin-bottom:clamp(30px,4.5vh,48px)}
@@ -301,6 +319,9 @@ footer .wordmark .bot{font-size:10px;letter-spacing:5px;color:var(--white);margi
 .hero-who{grid-template-columns:1fr;gap:16px}
 .hero-who-close{text-align:left}
 .testi-grid{grid-template-columns:1fr}
+.client-grid{grid-template-columns:1fr;gap:clamp(26px,4vh,36px)}
+.client-voice:first-child{padding-right:0}
+.client-voice+.client-voice{padding-left:0;border-left:0;padding-top:clamp(26px,4vh,36px);border-top:1px solid var(--sand-rule)}
 }
 @media (max-width:720px){
 .footer-top{grid-template-columns:1fr}
@@ -361,6 +382,12 @@ body{font-size:11.2px}
 .testi-card blockquote p{font-size:11.2px}
 .testi-name{font-size:10.5px}
 .testi-role{font-size:8.4px}
+.client-tag{font-size:8.4px}
+.client-logo{width:124px}
+.client-voice blockquote p{font-size:10.5px}
+.client-voice .client-pull{font-size:clamp(14px,1.4vw,16.8px)}
+.client-voice figcaption a{font-size:11.2px}
+.client-voice figcaption span{font-size:9.1px}
 .faq-q{font-size:11.9px}
 .faq-a p{font-size:11.2px}
 footer .wordmark .top{font-size:22.4px}

@@ -158,8 +158,9 @@ nav{position:sticky;top:0;z-index:100;background:rgba(252,251,250,0.78);backdrop
 .prologue-payoff{font-family:var(--font-serif);color:var(--forest)}
 
 /* ═══ Ch.01 APPROACH — sand band ═══ */
-.ap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
-.ap-item{padding:0 clamp(20px,2.4vw,34px);position:relative}
+/* each item is a subgrid of five shared rows, so labels, symptoms and fixes line up across columns whatever the symptom length */
+.ap-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(5,auto);gap:0}
+.ap-item{padding:0 clamp(20px,2.4vw,34px);position:relative;display:grid;grid-template-rows:subgrid;grid-row:span 5}
 .ap-item+.ap-item::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:1px;background:#E3D6BE}
 .ap-item:first-child{padding-left:0}
 .ap-item:last-child{padding-right:0}
@@ -185,16 +186,24 @@ nav{position:sticky;top:0;z-index:100;background:rgba(252,251,250,0.78);backdrop
 .pk-foot{margin-top:auto;padding-top:20px;display:flex;align-items:center;gap:8px;font-family:var(--font-sans);font-size:11px;font-weight:500;letter-spacing:var(--tracking-eyebrow);text-transform:uppercase;color:var(--pk-ink)}
 .pk:hover .pk-foot .icon{transform:translateX(4px)}
 .pk-foot .icon{transition:transform var(--dur-base) var(--ease-out)}
-.pk-line-row{position:relative}
-.pk-line{margin:clamp(30px,4vh,44px) 0 0;font-family:var(--font-serif);font-size:clamp(20px,2.1vw,26px);line-height:1.35;color:var(--forest);max-width:34ch}
 .pk-grid--two{grid-template-columns:repeat(2,1fr)}
 .pk .pk-pain{margin:14px 0 0;font-size:14.5px;line-height:1.55;color:var(--ink-body)}
 .pk-shape{margin-top:auto;padding-top:22px;font-family:var(--font-sans);font-size:11px;font-weight:500;letter-spacing:var(--tracking-eyebrow);text-transform:uppercase;color:var(--pk-ink)}
 .pk-shape + .pk-foot{margin-top:0;padding-top:10px}
-/* "inside either" strip — sand on the lavender band on purpose (the other soft family) */
-.pk-strip{margin-top:clamp(16px,2vw,24px);background:var(--sand-fill);border:1px solid var(--sand-rule);border-radius:var(--radius-lg);padding:clamp(22px,2.4vw,30px) clamp(26px,2.6vw,34px);display:grid;grid-template-columns:160px 1fr;gap:24px;align-items:start}
-.pk-strip-label{font-family:var(--font-sans);font-size:11px;font-weight:500;letter-spacing:var(--tracking-eyebrow);text-transform:uppercase;color:var(--sand-ink);padding-top:3px}
-.pk-strip p{margin:0;font-size:15px;line-height:1.65;color:var(--ink-body);max-width:62ch}
+.pk-group-label{display:block;margin:22px 0 0;font-family:var(--font-sans);font-size:11px;font-weight:500;letter-spacing:var(--tracking-eyebrow);text-transform:uppercase;color:var(--pk-ink)}
+.pk .pk-group-label + ul{margin-top:10px}
+/* right column: card 02 at its own height, add-ons filling the rest so both columns end flush */
+.pk-side{display:flex;flex-direction:column;gap:clamp(16px,2vw,24px);min-width:0}
+.pk-side .pk{flex:none}
+/* add-ons — sand on the lavender band on purpose (the other soft family). Not a card: no number, no link, no hover */
+.pk-addons{flex:1;background:var(--sand-fill);border:1px solid var(--sand-rule);border-radius:var(--radius-lg);padding:clamp(26px,2.6vw,34px)}
+.pk-addons h3{font-size:clamp(20px,2vw,23px);line-height:1.2;color:var(--sand-ink)}
+.pk-addons p{margin:10px 0 0;font-size:14.5px;line-height:1.55;color:var(--ink-body)}
+.pk-addons ul{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(20px,2.4vw,32px)}
+.pk-addons li{display:grid;grid-template-columns:16px 1fr;gap:12px;align-items:start;padding:11px 0;border-bottom:1px solid #E3D6BE;font-size:14.5px;line-height:1.5;color:var(--ink-body)}
+.pk-addons li:nth-child(-n+2){border-top:1px solid #E3D6BE}
+.pk-addons li:last-child{grid-column:1/-1}
+.pk-addons li .icon{color:var(--sand-ink);margin-top:2px}
 
 /* ═══ Ch.04 WHAT CHANGES ═══ */
 .ch-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,24px)}
@@ -229,6 +238,8 @@ nav{position:sticky;top:0;z-index:100;background:rgba(252,251,250,0.78);backdrop
 .why-row .n{font-family:var(--font-sans);font-size:11px;font-weight:500;letter-spacing:.2em;color:var(--forest);padding-top:7px}
 .why-row h3{font-size:clamp(19px,1.9vw,22px);line-height:1.25;color:var(--ink-body)}
 .why-row p{grid-column:2;margin:0;font-size:16px;line-height:1.7;color:#454545;max-width:60ch}
+/* one unnumbered line under the three claims */
+.about-bio .why-aside{margin:clamp(26px,3.5vh,36px) 0 0;padding-top:clamp(20px,3vh,28px);border-top:1px solid var(--line);font-family:var(--font-serif);font-size:clamp(17px,1.6vw,19px);line-height:1.45;color:var(--forest);max-width:60ch}
 /* testimonials — sand's one appearance on the page */
 .testi{margin-top:clamp(52px,7vh,88px)}
 .testi-title{font-size:var(--fs-sub);line-height:1.2;margin-bottom:clamp(22px,3vh,32px)}
@@ -313,7 +324,8 @@ footer .wordmark .bot{font-size:10px;letter-spacing:5px;color:var(--white);margi
 .ap-problem{min-height:0}
 .pk-grid,.ch-grid{grid-template-columns:1fr}
 .pk-grid--two{grid-template-columns:1fr}
-.pk-strip{grid-template-columns:1fr;gap:10px}
+.pk-addons ul{grid-template-columns:1fr}
+.pk-addons li:nth-child(2){border-top:0}
 .about-grid{grid-template-columns:1fr;gap:40px}
 .story-card{margin:0}
 .hero-who{grid-template-columns:1fr;gap:16px}
@@ -365,10 +377,10 @@ body{font-size:11.2px}
 .pk h3{font-size:clamp(14px,1.4vw,16.1px)}
 .pk .pk-who{font-size:11.9px}
 .pk li{font-size:10.15px}
-.pk-line{font-size:clamp(14px,1.47vw,18.2px)}
 .pk .pk-pain{font-size:10.15px}
-.pk-shape,.pk-strip-label{font-size:7.7px}
-.pk-strip p{font-size:10.5px}
+.pk-shape,.pk-group-label{font-size:7.7px}
+.pk-addons h3{font-size:clamp(14px,1.4vw,16.1px)}
+.pk-addons p,.pk-addons li{font-size:10.15px}
 .ch-card h3{font-size:clamp(14px,1.4vw,16.1px)}
 .ch-card p{font-size:10.85px}
 .ch-card .n{font-size:7.7px}
@@ -378,6 +390,7 @@ body{font-size:11.2px}
 .why-row .n{font-size:7.7px}
 .why-row h3{font-size:clamp(13.3px,1.33vw,15.4px)}
 .why-row p{font-size:11.2px}
+.about-bio .why-aside{font-size:clamp(11.9px,1.12vw,13.3px)}
 .testi-eyebrow{font-size:7.7px}
 .testi-card blockquote p{font-size:11.2px}
 .testi-name{font-size:10.5px}

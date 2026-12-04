@@ -12,7 +12,7 @@
   gtag('config', 'G-RF453Z4KHY');
 </script>
 <title>ChapterOne Creative | Narrative-Led Content Consultancy</title>
-<meta name="description" content="Narrative-led content consultancy for B2B founders and marketing leaders. ChapterOne Creative helps you figure out where to start, what to build, and how to keep your content going.">
+<meta name="description" content="Narrative-led content consultancy for B2B founders and marketing teams. Get your story right, keep it consistent across the company, and get it told.">
 <link rel="canonical" href="https://chapteronecreative.io/">
 <meta name="robots" content="index, follow">
 <meta name="author" content="Sanjana Balaraman">
@@ -49,15 +49,38 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  "name": "ChapterOne Creative",
-  "description": "Narrative-led content consultancy for B2B founders and marketing leaders.",
-  "url": "https://chapteronecreative.io/",
-  "image": "https://chapteronecreative.io/assets/social-share.png?v=2",
-  "email": "sanjana@chapteronecreative.io",
-  "founder": { "@type": "Person", "name": "Sanjana Balaraman" },
-  "areaServed": "Worldwide",
-  "knowsAbout": ["Content marketing", "B2B marketing", "Narrative-led content", "Content strategy"]
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://chapteronecreative.io/#website",
+      "name": "ChapterOne Creative",
+      "url": "https://chapteronecreative.io/",
+      "publisher": { "@id": "https://chapteronecreative.io/#organization" }
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://chapteronecreative.io/#organization",
+      "name": "ChapterOne Creative",
+      "description": "Narrative-led content consultancy for B2B founders and marketing leaders.",
+      "url": "https://chapteronecreative.io/",
+      "logo": "https://chapteronecreative.io/assets/favicon.svg",
+      "image": "https://chapteronecreative.io/assets/social-share.png?v=2",
+      "email": "sanjana@chapteronecreative.io",
+      "founder": { "@id": "https://chapteronecreative.io/#founder" },
+      "areaServed": "Worldwide",
+      "knowsAbout": ["Content marketing", "B2B marketing", "Narrative-led content", "Content strategy"],
+      "sameAs": ["https://chapteronecreative.substack.com/"]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://chapteronecreative.io/#founder",
+      "name": "Sanjana Balaraman",
+      "jobTitle": "Founder",
+      "worksFor": { "@id": "https://chapteronecreative.io/#organization" },
+      "image": "https://chapteronecreative.io/assets/sanjana-hero.jpg",
+      "sameAs": ["https://www.linkedin.com/in/sanjana-balaraman/"]
+    }
+  ]
 }
 </script>
 <!--FAQ-SCHEMA:START-->
@@ -340,7 +363,7 @@
 <div class="about-grid">
 <div class="about-photo reveal">
 <div class="portrait">
-<img class="portrait-img hero-pic" src="assets/sanjana-hero.jpg" alt="Sanjana, founder of ChapterOne Creative, smiling outdoors">
+<img class="portrait-img hero-pic" src="assets/sanjana-hero.jpg" alt="Sanjana, founder of ChapterOne Creative, smiling outdoors" width="900" height="1200" loading="lazy" decoding="async">
 <div class="portrait-cap"><span>Sanjana</span><span class="role">Founder</span></div>
 </div>
 <div class="about-stats reveal d1">
@@ -378,7 +401,7 @@
 <h3 class="testi-title">From the people I've worked with.</h3>
 <div class="client-panel">
 <div class="client-head">
-<img class="client-logo" src="assets/crayon-data-logo.png" alt="Crayon Data logo" width="600" height="155">
+<img class="client-logo" src="assets/crayon-data-logo.png" alt="Crayon Data logo" width="600" height="155" loading="lazy" decoding="async">
 <span class="client-tag">Client</span>
 </div>
 <div class="client-grid">

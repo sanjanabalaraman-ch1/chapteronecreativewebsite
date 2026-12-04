@@ -52,7 +52,7 @@ const FOOTER = `<footer>
 </div>
 </footer>`;
 
-const PAGES = ['index.html', 'blog/index.html'];
+const PAGES = ['index.html', 'blog/index.html', '404.html'];
 
 function inject(html, name, body) {
   const re = new RegExp('(<!--' + name + ':START-->)[^]*?(<!--' + name + ':END-->)');

@@ -1,0 +1,7 @@
+# GitHub Pages builds this repo with Jekyll before publishing it.
+# These files are for maintaining the site, not part of it, so they are
+# left out of the published site (and out of search results).
+exclude:
+  - EDITING.md
+  - DEPLOY.md
+  - scripts

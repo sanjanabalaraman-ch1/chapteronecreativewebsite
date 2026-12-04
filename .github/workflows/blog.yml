@@ -27,6 +27,9 @@ jobs:
       - name: Sync nav/footer across pages
         run: node scripts/chrome.mjs
 
+      - name: Sync FAQ structured data
+        run: node scripts/faq-schema.mjs
+
       - name: Build blog cards from Substack
         env:
           RSS2JSON_KEY: ${{ secrets.RSS2JSON_KEY }}

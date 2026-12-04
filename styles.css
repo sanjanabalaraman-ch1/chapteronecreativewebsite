@@ -373,6 +373,13 @@ body{font-size:11.2px}
 .ap-phase,.ap-sol-label{font-size:7.7px}
 .ap-problem{font-size:12.6px}
 .ap-solution{font-size:clamp(13.3px,1.33vw,16.1px)}
+/* the approach's vertical rhythm scales with its type: desktop gaps read loose under 70% text */
+#approach .split-head{margin-bottom:28px}
+.ap-item{padding:22px 0}
+.ap-ghost{margin-bottom:2px}
+.ap-phase{margin-bottom:10px}
+.ap-problem{margin-bottom:16px}
+.ap-sol-label{margin-bottom:6px}
 .pk-num,.pk-foot{font-size:7.7px}
 .pk h3{font-size:clamp(14px,1.4vw,16.1px)}
 .pk .pk-who{font-size:11.9px}
